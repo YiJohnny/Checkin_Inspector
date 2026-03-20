@@ -76,8 +76,8 @@ def _bar_chart(counts: pd.DataFrame, title: str, *, horizontal: bool) -> None:
         bars = ax.bar(list(x), vals, color="steelblue", width=0.9, zorder=2)
         ax.set_xticks(list(x))
         ax.set_xticklabels(labels, rotation=90, ha="center", fontsize=7)
-        ax.set_xlabel("半小时区间 (0:00-24:00)")
-        ax.set_ylabel("操作量 (行数)")
+        ax.set_xlabel("Half an hour interval (0:00-24:00)")
+        ax.set_ylabel("Operation Count")
         ax.set_title(title)
         ax.margins(x=0.005)
         ymax = max(vals) if vals else 0
@@ -137,7 +137,7 @@ def main() -> None:
 
     st.subheader("半小时操作量")
     counts = half_hour_bin_counts(df_day)
-    title = f"签入操作量按半小时 · {EWR_CODE} · {selected.isoformat()}"
+    title = f"Half an hour Operaiton Count · {EWR_CODE} · {selected.isoformat()}"
     chart_mode = st.radio(
         "图表展示方式",
         options=[
@@ -145,8 +145,8 @@ def main() -> None:
             "竖向条形图（柱顶显示数量）",
         ],
         horizontal=True,
-        index=0,
-        help="48 个时段用横向更易读；竖向适合一眼扫峰值。数量为 0 的档不标数字。",
+        index=1,
+        help="默认竖向；横向更易读 48 个时段标签。数量为 0 的档不标数字。",
     )
     _bar_chart(counts, title, horizontal=chart_mode.startswith("横向"))
 
